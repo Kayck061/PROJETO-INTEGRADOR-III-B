@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box {
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:300px;
+}
+
+input {
+    width:92%;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    background:#2ecc71;
+    color:white;
+    border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>Cadastrar</h2>
+
+<input id="email" placeholder="Email">
+<input id="senha" type="password" placeholder="Senha">
+
+<button onclick="cadastrar()">Cadastrar</button>
+</div>
+
+<script>
+function cadastrar(){
+
+    let email = document.getElementById("email").value;
+    let senha = document.getElementById("senha").value;
+
+    localStorage.setItem("usuario", JSON.stringify({email, senha}));
+
+    alert("Cadastro realizado!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

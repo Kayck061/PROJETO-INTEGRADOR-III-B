@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Estoque</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ecf0f1;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #2f3640;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: bold;
+}
+
+.menu span {
+    margin-left: 20px;
+    opacity: 0.8;
+}
+
+/* CONTEÚDO */
+.content {
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* BOTÕES */
+.btn-primary {
+    background: #3498db;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    text-align: left;
+    background: #dcdde1;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+/* BOTÕES AÇÃO */
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #00a8ff;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* RESPONSIVO */
+@media(max-width: 800px){
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<button onclick="logout()" style="margin-left:20px;">Sair</button>
+
+<div class="navbar">
+    <div class="logo">📦 Sistema de Estoque</div>
+    <div class="menu">
+        <span>Mercadorias</span>
+    </div>
+</div>
+
+<div class="content">
+
+<h1>Mercadorias</h1>
+
+<div class="form-grid">
+    <input id="codigo" placeholder="Código">
+    <input id="nome" placeholder="Descrição">
+    <input id="estoque" type="number" placeholder="Estoque">
+    <input id="preco" type="number" placeholder="Preço">
+</div>
+
+<button onclick="salvar()" class="btn-primary">Cadastrar mercadoria</button>
+
+<table id="tabela">
+<tr>
+<th>Código</th>
+<th>Descrição</th>
+<th>Preço</th>
+<th>Ações</th>
+</tr>
+</table>
+
+</div>
+
+<script>
+
+if(localStorage.getItem("logado") !== "true"){
+    window.location.href = "login.html";
+}
+
+function logout(){
+    localStorage.removeItem("logado");
+    window.location.href = "login.html";
+}
+
+let produtos = [];
+
+function salvar() {
+
+    let codigo = document.getElementById("codigo").value;
+    let nome = document.getElementById("nome").value;
+    let estoque = document.getElementById("estoque").value;
+    let preco = document.getElementById("preco").value;
+
+    produtos.push({codigo, nome, estoque, preco});
+
+    atualizar();
+}
+
+function atualizar() {
+
+    let tabela = document.getElementById("tabela");
+
+    tabela.innerHTML = `
+    <tr>
+        <th>Código</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Ações</th>
+    </tr>`;
+
+    produtos.forEach((p, i) => {
+        tabela.innerHTML += `
+        <tr>
+            <td>${p.codigo}</td>
+            <td>${p.nome}</td>
+            <td>R$ ${p.preco}</td>
+            <td>
+                <button class="btn-delete" onclick="remover(${i})">excluir</button>
+                <button class="btn-edit">editar</button>
+            </td>
+        </tr>`;
+    });
+
+}
+
+function remover(i) {
+    produtos.splice(i,1);
+    atualizar();
+}
+
+</script>
+
+</body>
+</html>
